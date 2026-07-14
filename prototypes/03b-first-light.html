@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cattle.AI — Briefing (First Light)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@500;600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   FIRST LIGHT — visual system
+   The dawn in the hero becomes the whole
+   screen's logic: its light spills into
+   the body, cards float in morning haze.
+   Display: Albert Sans · Body: Figtree
+   Signature: the sun-glow wash under the hero
+═══════════════════════════════════════ */
+:root {
+  --dk-bg:      #0E0C08;
+
+  --dawn-top:   #F3E7CB;   /* light directly under the hero */
+  --dawn-mid:   #F9F2E3;
+  --dawn-base:  #FBF7EF;   /* settles into calm morning paper */
+
+  --ink:        #26201A;   /* warm charcoal — 13.9:1 on base */
+  --ink-soft:   #59493A;   /* 7:1 */
+  --ink-mute:   #7A6650;   /* 4.6:1 — meta only */
+
+  --sun:        #E8A820;   /* the hero's own sun */
+  --sun-deep:   #C77F10;
+  --sun-ink:    #2A1E04;
+
+  --sky:        #3D7FB8;   /* the hero's own sky */
+  --sky-dim:    rgba(61,127,184,.12);
+
+  --grass:      #4A7C59;
+  --grass-dim:  rgba(74,124,89,.12);
+
+  --warn:       #A05509;
+  --warn-bg:    rgba(200,127,16,.1);
+
+  --glass:      rgba(255,255,255,.66);
+  --glass-edge: rgba(255,255,255,.9);
+  --haze:       0 8px 28px rgba(140,100,40,.12), 0 2px 6px rgba(140,100,40,.06);
+
+  --s4:4px; --s8:8px; --s12:12px; --s16:16px;
+  --s20:20px; --s24:24px; --s32:32px;
+
+  /* Craft motion tokens — unchanged */
+  --ease-out-expo:  cubic-bezier(.16,1,.3,1);
+  --ease-out-cubic: cubic-bezier(.215,.61,.355,1);
+  --spring-settle:  cubic-bezier(.3,1.36,.5,1);
+  --spring-hero:    cubic-bezier(.34,1.56,.64,1);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent }
+body {
+  background:#060503;
+  display:flex; flex-direction:column; justify-content:flex-start; align-items:center;
+  min-height:100vh; padding:24px 0 40px;
+  font-family:'Figtree',sans-serif;
+}
+.material-symbols-outlined {
+  font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;
+  line-height:1; vertical-align:middle; display:inline-block;
+}
+button:focus-visible { outline:2px solid var(--sun-deep); outline-offset:2px; }
+
+.phone-wrap { transform-origin:top center; }
+.phone {
+  width:390px;
+  display:flex; flex-direction:column;
+  border-radius:44px; overflow:hidden;
+  box-shadow:0 48px 96px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.05);
+  position:relative;
+  background:var(--dk-bg);
+}
+.sbar {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:14px 28px 10px;
+  font-family:'Figtree',sans-serif; font-size:11px; font-weight:600; letter-spacing:.5px;
+  flex-shrink:0;
+  background:var(--dawn-base); color:var(--ink-mute);
+}
+.screen { display:flex; flex-direction:column; height:800px; width:390px; overflow-x:hidden; position:relative; flex-shrink:0; }
+
+/* ── Briefing scroll — SIGNATURE: the sun's glow
+   spills out of the hero into the content,
+   anchored at the sun's own x-position (83%) ── */
+.b-scrl {
+  overflow-y:auto; flex:1; min-height:0;
+  background:
+    radial-gradient(140% 220px at 83% 210px, rgba(245,192,48,.32), rgba(245,192,48,0) 70%),
+    linear-gradient(180deg, var(--dawn-top) 200px, var(--dawn-mid) 420px, var(--dawn-base) 640px);
+}
+.b-scrl::-webkit-scrollbar { display:none; }
+.b-sec { display:flex; align-items:center; justify-content:space-between; padding:var(--s24) var(--s24) var(--s8); }
+.b-sec-lbl {
+  font-family:'Albert Sans',sans-serif; font-size:12px; font-weight:700;
+  text-transform:uppercase; letter-spacing:1.6px; color:var(--ink-mute);
+}
+
+/* ── Hero (identical illustration) ── */
+.wx-hero { position:relative; flex-shrink:0; overflow:hidden; width:100%; max-width:100%; }
+.wx-ov {
+  position:absolute; inset:0;
+  display:flex; flex-direction:column; justify-content:space-between;
+  padding:var(--s16) var(--s20) var(--s16);
+  pointer-events:none;
+}
+.wx-ov-top { display:flex; justify-content:space-between; align-items:flex-start; }
+.wx-ov-bot { display:flex; align-items:flex-end; gap:var(--s16); }
+.wx-greet {
+  font-family:'Albert Sans',sans-serif; font-size:12px; font-weight:700;
+  text-transform:uppercase; letter-spacing:1.8px;
+  color:rgba(255,255,255,.85);
+}
+.wx-cam {
+  width:40px; height:40px; border-radius:20px;
+  background:rgba(0,0,0,.3); border:1px solid rgba(255,255,255,.25);
+  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  pointer-events:all; flex-shrink:0;
+}
+.wx-temp {
+  font-family:'Albert Sans',sans-serif; font-size:56px; font-weight:800;
+  color:#ffffff; line-height:1; letter-spacing:-1.5px;
+  font-variant-numeric:tabular-nums;
+}
+.wx-date {
+  font-family:'Albert Sans',sans-serif; font-size:13px; font-weight:700;
+  color:rgba(255,255,255,.92); margin-bottom:2px; letter-spacing:.1px;
+}
+.wx-cond {
+  font-family:'Figtree',sans-serif; font-size:12px; font-weight:500;
+  color:rgba(255,255,255,.75); letter-spacing:.1px; margin-bottom:2px;
+}
+.wx-loc {
+  font-family:'Figtree',sans-serif; font-size:12px; font-weight:400;
+  color:rgba(255,255,255,.55); letter-spacing:.1px;
+}
+
+/* ── Field note — glass in the morning haze ── */
+.wx-note-card {
+  display:flex; align-items:flex-start; gap:var(--s12);
+  background:var(--glass);
+  border:1px solid var(--glass-edge);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-radius:18px; padding:var(--s12) var(--s16);
+  margin:var(--s16) var(--s24) 0;
+  box-shadow:var(--haze);
+}
+.wx-note-card p {
+  font-family:'Figtree',sans-serif; font-size:15px; font-weight:400;
+  color:var(--ink-soft); line-height:1.55;
+}
+.wx-note-card strong { color:var(--ink); font-weight:600; }
+
+/* ── Floating glass card ── */
+.setup-card {
+  margin:var(--s16) var(--s24) 0;
+  background:var(--glass);
+  border:1px solid var(--glass-edge);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  border-radius:22px; overflow:hidden;
+  box-shadow:var(--haze);
+}
+.setup-card-hd {
+  padding:14px var(--s16) var(--s12); border-bottom:1px solid rgba(140,100,40,.12);
+  font-family:'Albert Sans',sans-serif; font-size:12px; font-weight:700;
+  text-transform:uppercase; letter-spacing:1.6px; color:var(--ink-mute);
+}
+.setup-task { padding:var(--s16); border-bottom:1px solid rgba(140,100,40,.12); }
+.setup-task:last-child { border-bottom:none; }
+.setup-task-head { display:flex; align-items:flex-start; gap:var(--s12); margin-bottom:var(--s16); }
+.setup-task-copy { flex:1; min-width:0; }
+.setup-task-title {
+  font-family:'Albert Sans',sans-serif; font-size:17px; font-weight:700;
+  color:var(--ink); letter-spacing:-.2px; margin-bottom:4px; line-height:1.3;
+}
+.setup-task-sub {
+  font-family:'Figtree',sans-serif; font-size:15px; font-weight:400;
+  color:var(--ink-soft); line-height:1.5;
+}
+.setup-ico-wrap { position:relative; flex-shrink:0; }
+.setup-ico {
+  width:42px; height:42px; border-radius:14px;
+  display:flex; align-items:center; justify-content:center;
+}
+.setup-ico.walk   { background:var(--grass-dim); }
+.setup-ico.detail { background:var(--sky-dim); }
+.setup-ico.walk   .material-symbols-outlined { color:var(--grass); font-size:22px; }
+.setup-ico.detail .material-symbols-outlined { color:var(--sky); font-size:22px; }
+.setup-step-dot {
+  position:absolute; bottom:-3px; right:-3px;
+  width:20px; height:20px; border-radius:10px;
+  background:var(--sun); color:var(--sun-ink);
+  font-family:'Albert Sans',sans-serif; font-size:10px; font-weight:800;
+  display:flex; align-items:center; justify-content:center;
+  border:2px solid #fff;
+}
+
+/* ── Buttons — the primary CTA carries the sunrise ── */
+.btn-f {
+  height:56px; border:none; border-radius:28px;
+  background:linear-gradient(135deg, #F2BC2C 0%, #E8A820 55%, #DE9414 100%);
+  color:var(--sun-ink);
+  font-family:'Albert Sans',sans-serif; font-size:15px; font-weight:700;
+  letter-spacing:.1px; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:var(--s8);
+  box-shadow:0 4px 14px rgba(222,148,20,.35);
+}
+.btn-f.full { width:100%; }
+.btn-o {
+  height:56px; border:1.5px solid rgba(140,100,40,.3);
+  border-radius:28px; background:rgba(255,255,255,.5);
+  font-family:'Albert Sans',sans-serif; font-size:15px; font-weight:600;
+  letter-spacing:.1px; color:var(--ink-soft); cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:var(--s8);
+  transition:border-color .2s, color .2s;
+}
+.btn-o.full { width:100%; }
+
+/* ── Alert — warm amber glass ── */
+.alert-card {
+  background:var(--glass);
+  border:1px solid rgba(200,127,16,.35);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-radius:18px; overflow:hidden;
+  margin:0 var(--s24) var(--s24);
+  box-shadow:var(--haze);
+}
+.alert-card-hd {
+  display:flex; align-items:center; gap:var(--s12);
+  padding:var(--s12) var(--s16);
+  background:var(--warn-bg);
+  border-bottom:1px solid rgba(200,127,16,.15);
+}
+.alert-card-title {
+  font-family:'Albert Sans',sans-serif; font-size:12px; font-weight:700;
+  text-transform:uppercase; letter-spacing:1.6px; color:var(--warn);
+}
+.alert-card-bd { padding:var(--s12) var(--s16) var(--s16); }
+.alert-card-src {
+  font-family:'Figtree',sans-serif; font-size:12px; font-weight:600;
+  color:var(--ink-mute); margin-bottom:var(--s8); letter-spacing:.25px;
+}
+.alert-card-bd p {
+  font-family:'Figtree',sans-serif; font-size:15px;
+  color:var(--ink-soft); line-height:1.55;
+}
+
+/* ── FAB — grass green keeps the "go outside" job ── */
+.fab {
+  position:absolute; bottom:108px; right:var(--s24);
+  height:56px; padding:0 var(--s20); border-radius:28px;
+  background:var(--grass); border:none; cursor:pointer;
+  display:flex; align-items:center;
+  box-shadow:0 4px 16px rgba(74,124,89,.4), 0 2px 4px rgba(74,124,89,.25);
+  z-index:10;
+  font-family:'Albert Sans',sans-serif; font-size:14px; font-weight:600;
+  color:#fff; letter-spacing:.1px; white-space:nowrap;
+}
+.fab-lbl {
+  font-family:'Albert Sans',sans-serif; font-size:14px; font-weight:600;
+  color:#fff; letter-spacing:.1px; white-space:nowrap;
+  overflow:hidden; max-width:120px; margin-left:var(--s8);
+  transition:max-width .3s var(--ease-out-expo), margin-left .3s var(--ease-out-expo), opacity .2s ease-out;
+}
+.fab.mini { padding:0 17px; }
+.fab.mini .fab-lbl { max-width:0; opacity:0; margin-left:0; }
+.fab.press { transition:transform .18s var(--spring-settle), padding .3s var(--ease-out-expo); }
+
+/* ── Tab bar — frosted, floating ── */
+.tabs {
+  background:var(--dawn-base); padding:10px 16px 22px;
+  display:flex; justify-content:center; flex-shrink:0;
+}
+.tabs-pill {
+  display:flex; align-items:center; gap:4px;
+  width:100%;
+  background:rgba(255,255,255,.72);
+  border:1px solid var(--glass-edge);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-radius:28px; padding:8px 12px;
+  box-shadow:var(--haze);
+}
+.tab {
+  position:relative; display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  flex:1; height:52px; border-radius:20px; gap:4px;
+  background:transparent; border:none; cursor:pointer;
+}
+.tab::before {
+  content:''; position:absolute; inset:0 -4px; border-radius:20px;
+  background:var(--ink); transform:scale(0);
+  transition:transform .22s var(--spring-hero);
+  pointer-events:none;
+}
+.tab.on::before { transform:scale(1); }
+.tab .material-symbols-outlined {
+  position:relative; font-size:22px; color:var(--ink);
+  transition:color .18s ease; line-height:1;
+}
+.tab.on .material-symbols-outlined { color:#fff; }
+.tab-hoof { position:relative; display:flex; align-items:center; justify-content:center; }
+.tab-hoof svg { stroke:var(--ink); transition:stroke .18s ease; }
+.tab.on .tab-hoof svg { stroke:#fff; }
+.tab-lbl {
+  position:relative;
+  font-family:'Figtree',sans-serif; font-size:10px; font-weight:600;
+  letter-spacing:.2px; color:var(--ink);
+  transition:color .18s ease; line-height:1;
+}
+.tab.on .tab-lbl { color:#fff; }
+
+/* ── Toast ── */
+.toast {
+  position:absolute; bottom:88px; left:50%;
+  background:var(--ink); color:var(--dawn-base);
+  padding:var(--s8) var(--s20); border-radius:20px;
+  font-family:'Figtree',sans-serif; font-size:13px; font-weight:600;
+  opacity:0; transform:translateX(-50%) translateY(10px) scale(.96);
+  transition:opacity .2s ease-out, transform .3s var(--spring-settle);
+  pointer-events:none; z-index:99; letter-spacing:.1px; white-space:nowrap;
+}
+.toast.on { opacity:1; transform:translateX(-50%) translateY(0) scale(1); }
+
+/* ═══════════════════════════════════════
+   CRAFT LAYER — unchanged from v1
+═══════════════════════════════════════ */
+.press { transition:transform .18s var(--spring-settle); will-change:transform; }
+.press.down { transform:scale(.97); transition-duration:.08s; transition-timing-function:ease-out; }
+.fab.press.down { transform:scale(.93); }
+.tab.press.down { transform:scale(.94); }
+.wx-cam.press.down { transform:scale(.9); }
+.wx-cam { transition:transform .18s var(--spring-settle), background .15s; }
+.wx-cam.down { background:rgba(0,0,0,.5); }
+
+.cr { opacity:0; transform:translateY(10px); }
+.run .cr {
+  opacity:1; transform:translateY(0);
+  transition:opacity .3s var(--ease-out-expo), transform .3s var(--ease-out-expo);
+  transition-delay:calc(var(--i, 0) * 42ms);
+}
+.cr-hero { opacity:0; transform:scale(1.035); transform-origin:center bottom; }
+.run .cr-hero {
+  opacity:1; transform:scale(1);
+  transition:opacity .4s ease-out, transform .6s var(--ease-out-expo);
+}
+.cr-ov { opacity:0; transform:translateY(8px); }
+.run .cr-ov {
+  opacity:1; transform:translateY(0);
+  transition:opacity .3s var(--ease-out-expo), transform .3s var(--ease-out-expo);
+  transition-delay:calc(120ms + var(--i, 0) * 42ms);
+}
+.cr-fab { opacity:0; transform:scale(.5); }
+.run .cr-fab {
+  opacity:1; transform:scale(1);
+  transition:transform .38s var(--spring-hero) .4s, opacity .18s ease-out .4s;
+}
+.wx-para { will-change:transform; }
+
+.demo-row { margin-top:20px; display:flex; gap:10px; align-items:center; }
+.demo-btn {
+  height:34px; padding:0 16px; border-radius:8px; border:1px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.07); cursor:pointer;
+  font-family:'Figtree',sans-serif; font-size:13px; font-weight:500;
+  color:rgba(255,255,255,.6); transition:all .15s;
+  display:flex; align-items:center; gap:6px;
+}
+.demo-btn:hover { background:rgba(255,255,255,.12); color:rgba(255,255,255,.85); }
+.demo-note {
+  font-family:'Figtree',sans-serif; font-size:11px; letter-spacing:.5px;
+  color:rgba(255,255,255,.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr, .cr-ov, .cr-hero, .cr-fab { transform:none !important; }
+  .run .cr, .run .cr-ov, .run .cr-hero, .run .cr-fab {
+    transition:opacity .15s ease !important;
+  }
+  .press.down, .fab.press.down, .tab.press.down, .wx-cam.press.down { transform:none; }
+  .fab-lbl { transition:none; }
+  .toast { transform:translateX(-50%); transition:opacity .15s ease; }
+  .toast.on { transform:translateX(-50%); }
+}
+</style>
+</head>
+<body>
+
+<div class="phone-wrap" id="phone-wrap">
+<div class="phone">
+
+  <div class="sbar"><span>9:02 AM</span><span>●●○</span></div>
+
+  <div class="screen run-target" id="s-brief">
+
+    <button class="fab cr-fab press" id="fab" aria-label="Log an animal">
+      <span class="material-symbols-outlined" style="font-size:22px">add_circle</span>
+      <span class="fab-lbl">Log an animal</span>
+    </button>
+
+    <div class="b-scrl" id="b-scrl">
+      <div class="wx-hero cr-hero">
+        <div class="wx-para" id="wx-para">
+        <svg viewBox="0 0 390 220" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%">
+          <defs>
+            <linearGradient id="v2-sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1E5EA0"/>
+              <stop offset="45%" stop-color="#4A90C8"/>
+              <stop offset="100%" stop-color="#88C0E0"/>
+            </linearGradient>
+            <radialGradient id="v2-glow" cx="83%" cy="42%" r="48%">
+              <stop offset="0%" stop-color="#F5C030" stop-opacity=".65"/>
+              <stop offset="38%" stop-color="#E8A820" stop-opacity=".28"/>
+              <stop offset="100%" stop-color="#E8A820" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="v2-top" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#000" stop-opacity=".54"/>
+              <stop offset="52%" stop-color="#000" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="v2-bot" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#000" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#000" stop-opacity=".60"/>
+            </linearGradient>
+            <symbol id="ctlv" viewBox="-52 -40 110 64" overflow="visible">
+              <path d="M -38,-2 C -46,-4 -50,-20 -34,-28 C -20,-34 -4,-28 4,-26 C 14,-30 20,-22 18,-2 C 4,0 -24,0 -38,-2 Z" fill="inherit"/>
+              <path d="M 16,-20 C 22,-20 28,-16 32,-10 C 38,-6 46,-8 52,-4 C 56,0 54,6 48,8 C 42,10 36,4 30,-2 C 24,-10 20,-16 16,-20 Z" fill="inherit"/>
+              <ellipse cx="36" cy="-25" rx="4" ry="3" transform="rotate(15,36,-25)" fill="inherit"/>
+              <rect x="-34" y="-1" width="6" height="22" rx="2" fill="inherit"/>
+              <rect x="-22" y="-1" width="6" height="22" rx="2" fill="inherit"/>
+              <rect x="5" y="-1" width="6" height="22" rx="2" fill="inherit"/>
+              <rect x="15" y="-1" width="6" height="22" rx="2" fill="inherit"/>
+              <path d="M-38,-14 C-50,-10 -50,-2 -44,4" stroke="inherit" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </symbol>
+          </defs>
+          <rect width="390" height="220" fill="url(#v2-sky)"/>
+          <rect width="390" height="220" fill="url(#v2-glow)"/>
+          <circle cx="324" cy="98" r="30" fill="#F5C030" opacity=".22"/>
+          <circle cx="324" cy="98" r="20" fill="#F8D040" opacity=".55"/>
+          <circle cx="324" cy="98" r="13" fill="#FCE060" opacity=".92"/>
+          <path d="M0,105 Q30,82 70,96 Q110,110 145,88 Q175,70 210,92 Q245,110 278,84 Q308,64 340,88 Q365,100 390,84 L390,220 L0,220 Z" fill="#3A7830"/>
+          <path d="M0,132 Q26,114 60,127 Q96,142 130,118 Q162,98 198,122 Q232,140 266,115 Q296,96 330,116 Q360,130 390,112 L390,220 L0,220 Z" fill="#68AE30"/>
+          <path d="M0,158 Q28,144 58,156 Q92,170 125,150 Q158,130 196,154 Q230,170 264,150 Q296,132 330,152 Q360,165 390,150 L390,220 L0,220 Z" fill="#C4A82A"/>
+          <rect x="0" y="178" width="390" height="42" fill="#9E8820"/>
+          <g fill="#6A5235" stroke="#6A5235" transform="translate(314,68) scale(0.40)">
+            <path d="M18,88 L16,30 M22,88 L24,30" stroke-width="1.8" fill="none"/>
+            <circle cx="20" cy="28" r="3.5"/>
+            <path d="M20,28 L26,8 L22,8 Z" transform="rotate(0,20,28)"/>
+            <path d="M20,28 L26,8 L22,8 Z" transform="rotate(60,20,28)"/>
+            <path d="M20,28 L26,8 L22,8 Z" transform="rotate(120,20,28)"/>
+            <path d="M20,28 L26,8 L22,8 Z" transform="rotate(180,20,28)"/>
+            <path d="M20,28 L26,8 L22,8 Z" transform="rotate(300,20,28)"/>
+            <rect x="12" y="86" width="16" height="3" rx="1"/>
+          </g>
+          <rect x="0" y="178" width="390" height="2.5" fill="#8B5E3C" opacity=".95"/>
+          <rect x="0" y="185" width="390" height="2.5" fill="#8B5E3C" opacity=".95"/>
+          <g fill="#7A5030">
+            <rect x="4" y="172" width="5" height="18" rx="1"/><rect x="44" y="172" width="5" height="18" rx="1"/>
+            <rect x="84" y="172" width="5" height="18" rx="1"/><rect x="124" y="172" width="5" height="18" rx="1"/>
+            <rect x="164" y="172" width="5" height="18" rx="1"/><rect x="204" y="172" width="5" height="18" rx="1"/>
+            <rect x="244" y="172" width="5" height="18" rx="1"/><rect x="284" y="172" width="5" height="18" rx="1"/>
+            <rect x="324" y="172" width="5" height="18" rx="1"/><rect x="364" y="172" width="5" height="18" rx="1"/>
+          </g>
+          <g fill="#1A1410" stroke="#1A1410" opacity=".72">
+            <g transform="translate(52,167) scale(0.35)"><use href="#ctlv"/></g>
+            <g transform="translate(158,164) scale(0.32)"><use href="#ctlv" transform="scale(-1,1)"/></g>
+            <g transform="translate(298,166) scale(0.37)"><use href="#ctlv"/></g>
+          </g>
+          <g fill="#1A1410" stroke="#1A1410" opacity=".88">
+            <g transform="translate(22,180) scale(0.54)"><use href="#ctlv"/></g>
+            <g transform="translate(200,178) scale(0.58)"><use href="#ctlv" transform="scale(-1,1)"/></g>
+            <g transform="translate(308,180) scale(0.50)"><use href="#ctlv"/></g>
+          </g>
+          <g fill="#1A1410" stroke="#1A1410" opacity=".96">
+            <g transform="translate(95,185) scale(0.65)"><use href="#ctlv"/></g>
+          </g>
+          <rect width="390" height="220" fill="url(#v2-top)"/>
+          <rect width="390" height="220" fill="url(#v2-bot)"/>
+        </svg>
+        </div>
+        <div class="wx-ov" id="wx-ov">
+          <div class="wx-ov-top cr-ov" style="--i:0">
+            <div class="wx-greet">Good morning</div>
+            <button class="wx-cam press" data-toast="Tap to replace with your ranch photo">
+              <span class="material-symbols-outlined" style="font-size:20px;color:#fff">photo_camera</span>
+            </button>
+          </div>
+          <div class="wx-ov-bot cr-ov" style="--i:1">
+            <div class="wx-temp" id="wx-temp">68°</div>
+            <div>
+              <div class="wx-date">Wednesday, June 4</div>
+              <div class="wx-cond">Partly cloudy · Wind 14 mph S</div>
+              <div class="wx-loc">Central Texas</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wx-note-card cr" style="--i:3">
+        <span class="material-symbols-outlined" style="font-size:20px;color:var(--sun-deep);flex-shrink:0;margin-top:2px">wb_sunny</span>
+        <p><strong>South wind today.</strong> Heat moves toward your northern pastures — worth checking water points over there.</p>
+      </div>
+
+      <div class="setup-card cr" style="--i:4">
+        <div class="setup-card-hd">Getting started</div>
+
+        <div class="setup-task">
+          <div class="setup-task-head">
+            <div class="setup-ico-wrap">
+              <div class="setup-ico walk">
+                <span class="material-symbols-outlined">directions_walk</span>
+              </div>
+              <div class="setup-step-dot">1</div>
+            </div>
+            <div class="setup-task-copy">
+              <div class="setup-task-title">Your walks build your Briefing.</div>
+              <div class="setup-task-sub">Whatever you notice out there shapes what you see here each morning. Start with one pasture — we'll remember it.</div>
+            </div>
+          </div>
+          <button class="btn-f full press" data-toast="Walk flow isn't part of this demo">
+            Start a walk
+            <span class="material-symbols-outlined" style="font-size:18px">arrow_forward</span>
+          </button>
+        </div>
+
+        <div class="setup-task">
+          <div class="setup-task-head">
+            <div class="setup-ico-wrap">
+              <div class="setup-ico detail">
+                <span class="material-symbols-outlined">list_alt</span>
+              </div>
+              <div class="setup-step-dot">2</div>
+            </div>
+            <div class="setup-task-copy">
+              <div class="setup-task-title">Know some animals well? Tell us.</div>
+              <div class="setup-task-sub">Breed, age, rough weight — small details help us personalise your briefing.</div>
+            </div>
+          </div>
+          <button class="btn-o full press" data-toast="Animal detail — building next">
+            Add animal details
+            <span class="material-symbols-outlined" style="font-size:18px">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="b-sec cr" style="--i:5">
+        <div class="b-sec-lbl">Worth knowing this week</div>
+      </div>
+      <div class="alert-card cr" style="--i:6">
+        <div class="alert-card-hd">
+          <span class="material-symbols-outlined" style="font-size:20px;color:var(--warn)">campaign</span>
+          <div class="alert-card-title">Regional alert</div>
+        </div>
+        <div class="alert-card-bd">
+          <div class="alert-card-src">Central Texas · Regional</div>
+          <p>BRD risk is up across Central Texas right now. Your younger animals are the ones to watch this week.</p>
+        </div>
+      </div>
+
+      <div style="height:var(--s8)"></div>
+    </div>
+
+    <div class="tabs cr" style="--i:2">
+      <div class="tabs-pill">
+        <button class="tab on press" data-tab="Briefing">
+          <span class="material-symbols-outlined">wb_sunny</span>
+          <span class="tab-lbl">Briefing</span>
+        </button>
+        <button class="tab press" data-tab="Herd" data-toast="Herd — not in this demo">
+          <span class="tab-hoof">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7.5 3C5.2 3 3.5 5 3.5 7.5C3.5 11 5 15 6.5 17C7 17.8 8 17.8 8.5 17C10 15 11 11 11 7.5C11 5 9.8 3 7.5 3Z"/>
+              <path d="M16.5 3C18.8 3 20.5 5 20.5 7.5C20.5 11 19 15 17.5 17C17 17.8 16 17.8 15.5 17C14 15 13 11 13 7.5C13 5 14.2 3 16.5 3Z"/>
+            </svg>
+          </span>
+          <span class="tab-lbl">Herd</span>
+        </button>
+        <button class="tab press" data-tab="Settings" data-toast="Settings — not in this demo">
+          <span class="material-symbols-outlined">settings</span>
+          <span class="tab-lbl">Settings</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+</div><!-- /phone -->
+</div><!-- /phone-wrap -->
+
+<div class="demo-row">
+  <button class="demo-btn" id="replay">
+    <span class="material-symbols-outlined" style="font-size:15px">replay</span>
+    Replay entrance
+  </button>
+  <span class="demo-note">DIRECTION B — FIRST LIGHT · CRAFT LAYER INTACT</span>
+</div>
+
+<script>
+(function(){
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const screen = document.getElementById('s-brief');
+
+  document.querySelectorAll('.press').forEach(el => {
+    el.addEventListener('pointerdown', () => el.classList.add('down'));
+    ['pointerup','pointerleave','pointercancel'].forEach(ev =>
+      el.addEventListener(ev, () => el.classList.remove('down')));
+  });
+
+  const toast = document.getElementById('toast');
+  let toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.remove('on');
+    void toast.offsetWidth;
+    toast.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('on'), 2200);
+  }
+  document.querySelectorAll('[data-toast]').forEach(el =>
+    el.addEventListener('click', () => showToast(el.dataset.toast)));
+
+  const tempEl = document.getElementById('wx-temp');
+  function countTemp(){
+    if (reduceMotion) { tempEl.textContent = '68°'; return; }
+    const from = 61, to = 68, dur = 600, t0 = performance.now();
+    function tick(now){
+      const p = Math.min(1, (now - t0) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      tempEl.textContent = Math.round(from + (to - from) * eased) + '°';
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  function runEntrance(){
+    screen.classList.remove('run');
+    void screen.offsetWidth;
+    screen.classList.add('run');
+    setTimeout(countTemp, reduceMotion ? 0 : 160);
+  }
+  Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 800))])
+    .then(() => requestAnimationFrame(runEntrance));
+
+  document.getElementById('replay').addEventListener('click', runEntrance);
+
+  const scrl = document.getElementById('b-scrl');
+  const para = document.getElementById('wx-para');
+  const ov   = document.getElementById('wx-ov');
+  const fab  = document.getElementById('fab');
+  let ticking = false;
+  scrl.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = scrl.scrollTop;
+      if (!reduceMotion) {
+        para.style.transform = 'translateY(' + (y * 0.35) + 'px)';
+        ov.style.opacity = Math.max(0, 1 - y / 170);
+      }
+      fab.classList.toggle('mini', y > 40);
+      ticking = false;
+    });
+  }, { passive: true });
+
+  const wrap = document.getElementById('phone-wrap');
+  function fit(){
+    const total = 848;
+    const s = Math.min(1, (window.innerHeight - 110) / total);
+    wrap.style.transform = 'scale(' + s + ')';
+    wrap.style.marginBottom = (-(1 - s) * total) + 'px';
+  }
+  fit();
+  window.addEventListener('resize', fit);
+})();
+</script>
+</body>
+</html>

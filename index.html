@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cattle.AI — a 72-hour design sprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0E0C08; --card:#171310; --edge:rgba(240,237,232,.09);
+  --on:#F0EDE8; --on-v:rgba(240,237,232,.62); --on-d:rgba(240,237,232,.36);
+  --tag:#F5B921; --grass:#5E9B70;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background:var(--bg); color:var(--on);
+  font-family:'Public Sans',sans-serif;
+  min-height:100vh; display:flex; justify-content:center;
+  padding:64px 24px 80px;
+}
+.wrap { width:100%; max-width:640px; }
+.eyebrow {
+  display:flex; align-items:center; gap:10px;
+  font-size:11px; font-weight:600; text-transform:uppercase;
+  letter-spacing:2.2px; color:var(--on-d); margin-bottom:18px;
+}
+.eyebrow::before { content:''; width:26px; height:32px; border-radius:3px 3px 6px 6px;
+  background:var(--tag); flex-shrink:0; position:relative; display:inline-block;
+  -webkit-mask:radial-gradient(circle 3px at 50% 5px, transparent 97%, #000) ;
+          mask:radial-gradient(circle 3px at 50% 5px, transparent 97%, #000); }
+h1 {
+  font-family:'Bitter',serif; font-size:clamp(30px, 6vw, 42px); font-weight:800;
+  letter-spacing:-.5px; line-height:1.1; margin-bottom:14px;
+}
+.lede { font-size:16px; line-height:1.65; color:var(--on-v); max-width:52ch; margin-bottom:12px; }
+.lede strong { color:var(--on); font-weight:600; }
+.note { font-size:13px; color:var(--on-d); margin-bottom:44px; }
+.list { display:flex; flex-direction:column; gap:12px; }
+a.card {
+  display:flex; align-items:baseline; gap:18px;
+  background:var(--card); border:1px solid var(--edge);
+  border-radius:14px; padding:20px 22px;
+  text-decoration:none; color:inherit;
+  transition:transform .25s var(--ease), border-color .25s var(--ease), background .25s var(--ease);
+}
+a.card:hover { transform:translateY(-2px); border-color:rgba(240,237,232,.22); background:#1C1712; }
+a.card:focus-visible { outline:2px solid var(--tag); outline-offset:2px; }
+.num {
+  font-family:'Bitter',serif; font-size:15px; font-weight:800;
+  color:var(--on-d); min-width:34px; letter-spacing:.5px;
+}
+.card-body { flex:1; min-width:0; }
+.card-title { font-family:'Bitter',serif; font-size:18px; font-weight:700; margin-bottom:4px; }
+.card-sub { font-size:14px; line-height:1.55; color:var(--on-v); }
+.card-arrow { color:var(--on-d); font-size:16px; transition:transform .25s var(--ease), color .25s; }
+a.card:hover .card-arrow { transform:translateX(3px); color:var(--tag); }
+.delta { color:var(--grass); font-weight:600; }
+footer { margin-top:44px; font-size:13px; color:var(--on-d); line-height:1.7; }
+footer a { color:var(--on-v); }
+@media (prefers-reduced-motion: reduce) {
+  a.card, .card-arrow { transition:none; }
+  a.card:hover { transform:none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">A 72-hour design sprint</div>
+  <h1>Cattle.AI</h1>
+  <p class="lede">An AI-powered livestock briefing for ranchers. The same screen, built four times — <strong>each version keeps the last one's work and adds exactly one discipline.</strong> The deltas are the point.</p>
+  <p class="note">Every prototype is a single HTML file. Best viewed on desktop.</p>
+
+  <div class="list">
+    <a class="card" href="prototypes/01-baseline.html">
+      <span class="num">01</span>
+      <span class="card-body">
+        <span class="card-title" style="display:block">Baseline</span>
+        <span class="card-sub">The full onboarding and briefing flow as originally designed.</span>
+      </span>
+      <span class="card-arrow">→</span>
+    </a>
+    <a class="card" href="prototypes/02-craft-layer.html">
+      <span class="num">02</span>
+      <span class="card-body">
+        <span class="card-title" style="display:block">Craft layer</span>
+        <span class="card-sub"><span class="delta">+ interaction craft.</span> Same pixels — load choreography, spring press states, scroll physics, counted numbers.</span>
+      </span>
+      <span class="card-arrow">→</span>
+    </a>
+    <a class="card" href="prototypes/03a-tag-ledger.html">
+      <span class="num">03a</span>
+      <span class="card-body">
+        <span class="card-title" style="display:block">Tag &amp; Ledger</span>
+        <span class="card-sub"><span class="delta">+ visual direction A.</span> Slab-serif almanac, ear-tag step markers, ledger cards. The tool the rancher owns.</span>
+      </span>
+      <span class="card-arrow">→</span>
+    </a>
+    <a class="card" href="prototypes/03b-first-light.html">
+      <span class="num">03b</span>
+      <span class="card-body">
+        <span class="card-title" style="display:block">First Light</span>
+        <span class="card-sub"><span class="delta">+ visual direction B.</span> The hero's dawn spills into the interface — sun-glow wash, frosted glass, sunrise CTA.</span>
+      </span>
+      <span class="card-arrow">→</span>
+    </a>
+  </div>
+
+  <footer>
+    Designed and directed by Vikas Johiya · built in collaboration with Claude Code,<br>
+    governed by a hand-tuned interaction-craft taste file. <a href="https://github.com/VikasJohiya/cattle-ai">Read the case study →</a>
+  </footer>
+</div>
+</body>
+</html>
