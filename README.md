@@ -41,8 +41,13 @@ Governed by a personal taste file — motion constants, spring presets, choreogr
 - **Counted numbers** — the temperature counts up in tabular figures.
 - **Reduced motion respected** — every movement becomes a 150ms fade.
 
-<!-- GIF: entrance choreography -->
-<!-- GIF: FAB collapse + parallax -->
+<p>
+  <img src="assets/craft-entrance.gif" width="330" alt="Entrance choreography: the hero settles, content staggers in, the FAB pops last">
+  &nbsp;&nbsp;
+  <img src="assets/craft-scroll-physics.gif" width="330" alt="Scroll physics: hero parallax, overlay fade, and the FAB collapsing to a circle">
+</p>
+
+*Left: entrance choreography (replayed). Right: scroll physics — parallax, overlay fade, FAB collapse.*
 
 ### 03 — Two visual directions, one screen
 
